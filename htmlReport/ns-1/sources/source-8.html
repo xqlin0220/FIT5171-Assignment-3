@@ -1,0 +1,451 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TicketSystem</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: TicketSystem (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TicketSystem</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    89%
+  </span>
+  <span class="absValue">
+    (154/173)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import java.util.*;
+&nbsp;import java.util.regex.Pattern;
+&nbsp;import java.util.regex.PatternSyntaxException;
+&nbsp;import java.util.logging.Logger;
+&nbsp;
+&nbsp;public class TicketSystem&lt;T&gt;{
+<b class="fc">&nbsp;    Logger logger = Logger.getLogger(getClass().getName());</b>
+<b class="fc">&nbsp;    Passenger passenger = new Passenger.Builder()</b>
+<b class="fc">&nbsp;            .firstName(&quot;Dan&quot;)</b>
+<b class="fc">&nbsp;            .secondName(&quot;Murphy&quot;)</b>
+<b class="fc">&nbsp;            .age(100)</b>
+<b class="fc">&nbsp;            .gender(&quot;Man&quot;)</b>
+<b class="fc">&nbsp;            .email(&quot;lm@domain.com&quot;)</b>
+<b class="fc">&nbsp;            .phoneNumber(&quot;0423115611&quot;)</b>
+<b class="fc">&nbsp;            .passport(&quot;EL2299&quot;)</b>
+<b class="fc">&nbsp;            .cardNumber(&quot;222333444555&quot;)</b>
+<b class="fc">&nbsp;            .securityCode(23)</b>
+<b class="fc">&nbsp;            .build();</b>
+<b class="fc">&nbsp;    Ticket ticket = new Ticket();</b>
+&nbsp;    Flight flight;
+<b class="fc">&nbsp;    Scanner in = new Scanner(System.in);</b>
+&nbsp;
+<b class="fc">&nbsp;    private static final Pattern VALID_ENGLISH_PATTERN = Pattern.compile(&quot;^[a-zA-Z\\s&#39;-]+$&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;    public TicketSystem() {</b>
+<b class="fc">&nbsp;        new Passenger.Builder()</b>
+<b class="fc">&nbsp;                .firstName(&quot;John&quot;)</b>
+<b class="fc">&nbsp;                .secondName(&quot;Doe&quot;)</b>
+<b class="fc">&nbsp;                .age(30)</b>
+<b class="fc">&nbsp;                .gender(&quot;Male&quot;)</b>
+<b class="fc">&nbsp;                .build();</b>
+&nbsp;
+<b class="fc">&nbsp;        ticket = new Ticket();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void showTicket() {
+&nbsp;        try {
+<b class="fc">&nbsp;            System.out.println(&quot;You have bought a ticket for flight &quot; + flight.getDepartFrom() + &quot; - &quot; + flight.getDepartTo() + &quot;\n\nDetails:&quot;);</b>
+<b class="fc">&nbsp;            String ticketInfo = this.ticket.toString();</b>
+<b class="fc">&nbsp;            System.out.println(ticketInfo);</b>
+<b class="nc">&nbsp;        } catch (NullPointerException e) {</b>
+&nbsp;            // Do nothing
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void buyTicket(int ticketID)
+&nbsp;    //method for buying one ticket with direct flight
+&nbsp;    {
+<b class="fc">&nbsp;        int flightID = 0;</b>
+&nbsp;
+&nbsp;        //select ticket where ticket_id=&quot;+ticket_id&quot;
+<b class="fc">&nbsp;        Ticket validTicket = TicketCollection.getTicketInfo(ticketID);</b>
+&nbsp;
+&nbsp;        //if there is a valid ticket id was input then we buy it, otherwise show message
+<b class="fc">&nbsp;        if(validTicket == null) {</b>
+<b class="fc">&nbsp;            System.out.println(&quot;This ticket does not exist.&quot;);</b>
+&nbsp;            return;
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if(validTicket.ticketStatus()) {</b>
+<b class="fc">&nbsp;            System.out.println(&quot;Ticket is purchased by another passenger&quot;);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        else{
+&nbsp;
+<b class="fc">&nbsp;            flightID = validTicket.getFlight().getFlightID();</b>
+&nbsp;
+&nbsp;            try
+&nbsp;            {
+<b class="fc">&nbsp;                int purch = requestInfo();</b>
+&nbsp;
+<b class="fc">&nbsp;                if (purch == 0)</b>
+&nbsp;                {
+&nbsp;                    return;
+&nbsp;                } else
+&nbsp;                {
+&nbsp;
+<b class="fc">&nbsp;                    flight = FlightCollection.getFlightInfo(flightID);</b>
+&nbsp;
+<b class="fc">&nbsp;                    int airplaneID = flight.getAirplane().getAirplaneID();</b>
+&nbsp;
+<b class="fc">&nbsp;                    Airplane airplane = Airplane.getAirPlaneInfo(airplaneID);</b>
+&nbsp;
+<b class="fc">&nbsp;                    ticket = TicketCollection.getTicketInfo(ticketID);</b>
+&nbsp;
+<b class="fc">&nbsp;                    ticket.setPassenger(passenger);</b>
+<b class="fc">&nbsp;                    ticket.setTicketId(ticketID);</b>
+<b class="fc">&nbsp;                    ticket.setFlight(flight);</b>
+<b class="fc">&nbsp;                    ticket.setPrice(ticket.getPrice());</b>
+<b class="fc">&nbsp;                    ticket.setClassVip(ticket.getClassVip());</b>
+<b class="fc">&nbsp;                    ticket.setTicketStatus(true);</b>
+<b class="fc">&nbsp;                    if (ticket.getClassVip())</b>
+&nbsp;                    {
+<b class="fc">&nbsp;                        airplane.setBusinessSitsNumber(airplane.getBusinessSitsNumber() - 1);</b>
+&nbsp;                    } else
+&nbsp;                    {
+<b class="nc">&nbsp;                        airplane.setEconomySitsNumber(airplane.getEconomySitsNumber() - 1);</b>
+&nbsp;                    }
+&nbsp;
+&nbsp;                }
+<b class="fc">&nbsp;                System.out.println(&quot;Your bill: &quot; + ticket.getPrice() + &quot;\n&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Enter your card number:&quot;);</b>
+<b class="fc">&nbsp;                String cardNumber = in.nextLine();</b>
+<b class="fc">&nbsp;                passenger.setCardNumber(cardNumber);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Enter your security code:&quot;);</b>
+<b class="fc">&nbsp;                int securityCode = in.nextInt();</b>
+<b class="fc">&nbsp;                passenger.setSecurityCode(securityCode);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Purchase Success&quot;);</b>
+<b class="nc">&nbsp;            } catch (PatternSyntaxException patternException)</b>
+&nbsp;            {
+<b class="nc">&nbsp;                patternException.printStackTrace();</b>
+<b class="fc">&nbsp;            }</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @SuppressWarnings(&quot;null&quot;)
+&nbsp;    public void buyTicket(int ticketIDFirst, int ticketIDSecond){
+&nbsp;        //method for buying two tickets with transfer flight
+<b class="fc">&nbsp;        int flightIDFirst = 0;</b>
+&nbsp;
+<b class="fc">&nbsp;        int flightIDSecond = 0;</b>
+&nbsp;
+<b class="fc">&nbsp;        String message = ticketIDFirst + &quot; &quot; + ticketIDSecond;</b>
+<b class="fc">&nbsp;        System.out.println(message);</b>
+&nbsp;
+<b class="fc">&nbsp;        Ticket validTicketFirst = TicketCollection.getTicketInfo(ticketIDFirst);</b>
+&nbsp;
+<b class="fc">&nbsp;        Ticket validTicketSecond = TicketCollection.getTicketInfo(ticketIDSecond);</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Processing...&quot;);</b>
+&nbsp;
+&nbsp;        //if there is a valid ticket id was input then we buy it, otherwise show message
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;        if(validTicketFirst==null || validTicketSecond==null) {</b>
+<b class="fc">&nbsp;            System.out.println(&quot;This ticket does not exist.&quot;);</b>
+&nbsp;            return;
+&nbsp;        }
+<b class="fc">&nbsp;        if(validTicketFirst.ticketStatus() || validTicketSecond.ticketStatus()) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Ticket is purchased by another passenger&quot;);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        else
+&nbsp;        {
+<b class="fc">&nbsp;            flightIDFirst = validTicketFirst.getFlight().getFlightID();</b>
+&nbsp;
+<b class="fc">&nbsp;            flightIDSecond = validTicketFirst.getFlight().getFlightID();</b>
+&nbsp;
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;            int purch = requestInfo();</b>
+&nbsp;
+<b class="fc">&nbsp;            if (purch == 0)</b>
+&nbsp;            {
+&nbsp;                // Do nothing
+&nbsp;            }
+&nbsp;            else
+&nbsp;            {
+&nbsp;
+<b class="fc">&nbsp;                Flight flightFirst = FlightCollection.getFlightInfo(flightIDFirst);</b>
+<b class="fc">&nbsp;                int airplaneIDFirst = flightFirst.getAirplane().getAirplaneID();</b>
+&nbsp;
+<b class="fc">&nbsp;                Airplane airplaneFirst = Airplane.getAirPlaneInfo(airplaneIDFirst);</b>
+&nbsp;
+<b class="fc">&nbsp;                Flight flightSecond = FlightCollection.getFlightInfo(flightIDSecond);</b>
+<b class="fc">&nbsp;                int airplaneIDSecond = flightSecond.getAirplane().getAirplaneID();</b>
+&nbsp;
+<b class="fc">&nbsp;                Airplane airpairplaneSecond  = Airplane.getAirPlaneInfo(airplaneIDSecond);</b>
+&nbsp;
+<b class="fc">&nbsp;                Ticket ticketFirst = TicketCollection.getTicketInfo(ticketIDFirst);</b>
+&nbsp;
+<b class="fc">&nbsp;                Ticket ticketSecond = TicketCollection.getTicketInfo(ticketIDSecond);</b>
+&nbsp;
+<b class="fc">&nbsp;                ticketFirst.setPassenger(passenger);</b>
+<b class="fc">&nbsp;                ticketFirst.setTicketId(ticketIDFirst);</b>
+<b class="fc">&nbsp;                ticketFirst.setFlight(flightFirst);</b>
+<b class="fc">&nbsp;                ticketFirst.setPrice(ticketFirst.getPrice());</b>
+<b class="fc">&nbsp;                ticketFirst.setClassVip(ticketFirst.getClassVip());</b>
+<b class="fc">&nbsp;                ticketFirst.setTicketStatus(true);</b>
+&nbsp;
+<b class="fc">&nbsp;                if (ticketFirst.getClassVip())</b>
+&nbsp;                {
+<b class="fc">&nbsp;                    airplaneFirst.setBusinessSitsNumber(airplaneFirst.getBusinessSitsNumber() - 1);</b>
+&nbsp;                } else
+&nbsp;                {
+<b class="nc">&nbsp;                    airplaneFirst.setEconomySitsNumber(airplaneFirst.getEconomySitsNumber() - 1);</b>
+&nbsp;                }
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;--*-*-&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                ticketSecond.setPassenger(passenger);</b>
+<b class="fc">&nbsp;                ticketSecond.setTicketId(ticketIDSecond);</b>
+<b class="fc">&nbsp;                ticketSecond.setFlight(flightFirst);</b>
+<b class="fc">&nbsp;                ticketSecond.setPrice(ticketSecond.getPrice());</b>
+<b class="fc">&nbsp;                ticketSecond.setClassVip(ticketSecond.getClassVip());</b>
+<b class="fc">&nbsp;                ticketSecond.setTicketStatus(true);</b>
+&nbsp;
+<b class="fc">&nbsp;                changeSitNumber(ticketSecond, airpairplaneSecond);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;--*-*-&quot;);</b>
+<b class="fc">&nbsp;                ticket.setPassenger(passenger);</b>
+<b class="fc">&nbsp;                ticket.setPrice(ticketFirst.getPrice() + ticketSecond.getPrice());</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Your bill: &quot; + ticket.getPrice() + &quot;\n&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Enter your card number:&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;                String cardNumber = in.nextLine();</b>
+<b class="fc">&nbsp;                passenger.setCardNumber(cardNumber);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Enter your security code:&quot;);</b>
+<b class="fc">&nbsp;                int securityCode = in.nextInt();</b>
+<b class="fc">&nbsp;                passenger.setSecurityCode(securityCode);</b>
+&nbsp;
+<b class="fc">&nbsp;                System.out.println(&quot;Purchase Success&quot;);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void chooseTicket(String city1, String city2){
+&nbsp;
+<b class="fc">&nbsp;        if (city1 == null || city2 == null || !VALID_ENGLISH_PATTERN.matcher(city1).matches() || !VALID_ENGLISH_PATTERN.matcher(city2).matches()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Please enter a valid city name&quot;);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;
+&nbsp;        //search for direct flight from city1 to city2
+&nbsp;        try {
+<b class="fc">&nbsp;            flight = FlightCollection.getFlightInfo(city1, city2);</b>
+&nbsp;
+<b class="fc">&nbsp;            System.out.println(&quot;Here are the tickets&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;            TicketCollection.getAllTickets();</b>
+&nbsp;
+<b class="fc">&nbsp;            System.out.println(&quot;\nEnter ID of ticket you want to choose:&quot;);</b>
+&nbsp;
+<b class="fc">&nbsp;            int ticketID = in.nextInt();</b>
+<b class="fc">&nbsp;            in.nextLine();</b>
+&nbsp;
+&nbsp;            //validate ticker here
+&nbsp;
+&nbsp;            //buy ticket here
+<b class="fc">&nbsp;            buyTicket(ticketID);</b>
+<b class="fc">&nbsp;        } catch (Exception e) {</b>
+&nbsp;
+&nbsp;            // If the Exception is that no flight exists, try to find two-way trips
+<b class="fc">&nbsp;            findTwoWayTrip(e, city1, city2);</b>
+&nbsp;
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void findTwoWayTrip(Exception exception, String city1, String city2){
+<b class="fc">&nbsp;        int counter = 1;</b>
+<b class="fc">&nbsp;        int idFirst = 0;</b>
+<b class="fc">&nbsp;        int idSecond = 0;</b>
+&nbsp;
+<b class="fc">&nbsp;        if(exception.getMessage().equals(&quot;Flight doesn&#39;t exist&quot;)) {</b>
+<b class="fc">&nbsp;            System.out.println(&quot;Finding connecting flights&quot;);</b>
+&nbsp;
+&nbsp;            try {
+<b class="fc">&nbsp;                Flight departTo = FlightCollection.getFlightInfo(city2);</b>
+&nbsp;
+<b class="nc">&nbsp;                String connectCity = departTo.getDepartFrom();</b>
+&nbsp;
+<b class="nc">&nbsp;                Flight flightConnectingTwoCities = FlightCollection.getFlightInfo(city1, connectCity);</b>
+&nbsp;
+<b class="nc">&nbsp;                if (flightConnectingTwoCities != null) {</b>
+&nbsp;
+<b class="nc">&nbsp;                    String message = &quot;There is special way to go there. And it is transfer way, like above. Way №&quot; + counter;</b>
+<b class="nc">&nbsp;                    System.out.println(message);</b>
+&nbsp;
+<b class="nc">&nbsp;                    idFirst = departTo.getFlightID();</b>
+&nbsp;
+<b class="nc">&nbsp;                    idSecond = flightConnectingTwoCities.getFlightID();</b>
+&nbsp;
+<b class="nc">&nbsp;                    counter++;</b>
+&nbsp;
+<b class="nc">&nbsp;                    buyTicket(idFirst, idSecond);</b>
+&nbsp;
+<b class="nc">&nbsp;                    if (counter == 1) {</b>
+<b class="nc">&nbsp;                        System.out.println(&quot;There is no possible variants&quot;);</b>
+&nbsp;                    }
+&nbsp;
+&nbsp;                }
+<b class="fc">&nbsp;            } catch (Exception e2) {</b>
+<b class="fc">&nbsp;                System.out.println(&quot;Couldn&#39;t find any alternative flights&quot;);</b>
+<b class="nc">&nbsp;            }</b>
+&nbsp;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public int requestInfo(){
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your First Name: &quot;);</b>
+<b class="fc">&nbsp;        String firstName = in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setFirstName(firstName);</b>
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your Second name:&quot;);</b>
+<b class="fc">&nbsp;        String secondName = in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setSecondName(secondName); //setting passengers info</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your age:&quot;);</b>
+<b class="fc">&nbsp;        int age = in.nextInt();</b>
+<b class="fc">&nbsp;        in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setAge(age);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your gender: &quot;);</b>
+<b class="fc">&nbsp;        String gender = in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setGender(gender);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your e-mail address&quot;);</b>
+<b class="fc">&nbsp;        String email = in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setEmail(email);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your phone number (+7):&quot;);</b>
+<b class="fc">&nbsp;        String phoneNumber = in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setPhoneNumber(phoneNumber);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Enter your passport number:&quot;);</b>
+<b class="fc">&nbsp;        String passportNumber = in.nextLine();</b>
+<b class="fc">&nbsp;        passenger.setPassport(passportNumber);</b>
+&nbsp;
+<b class="fc">&nbsp;        System.out.println(&quot;Do you want to purchase?\n 1-YES 0-NO&quot;);</b>
+<b class="fc">&nbsp;        int purch = in.nextInt();</b>
+<b class="fc">&nbsp;        in.nextLine();</b>
+&nbsp;
+<b class="fc">&nbsp;        return purch;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void changeSitNumber(Ticket ticket, Airplane airplane){
+<b class="fc">&nbsp;        if (ticket.getClassVip())</b>
+&nbsp;        {
+<b class="fc">&nbsp;            airplane.setBusinessSitsNumber(airplane.getBusinessSitsNumber() - 1);</b>
+&nbsp;        } else
+&nbsp;        {
+<b class="nc">&nbsp;            airplane.setEconomySitsNumber(airplane.getEconomySitsNumber() - 1);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-20 18:16</div>
+</div>
+</body>
+</html>

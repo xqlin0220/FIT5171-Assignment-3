@@ -1,0 +1,199 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FlightCollection</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: FlightCollection (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FlightCollection</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.3%
+  </span>
+  <span class="absValue">
+    (42/46)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import java.util.*;
+&nbsp;import java.util.regex.Pattern;
+&nbsp;
+&nbsp;public class FlightCollection {
+&nbsp;
+&nbsp;	private FlightCollection()
+&nbsp;	{
+&nbsp;
+&nbsp;	}
+&nbsp;	
+<b class="fc">&nbsp;	protected static ArrayList&lt;Flight&gt; flights = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;	public static List&lt;Flight&gt; getFlights() {
+<b class="fc">&nbsp;		return flights;</b>
+&nbsp;	}
+&nbsp;
+<b class="fc">&nbsp;	private static final Pattern VALID_ENGLISH_PATTERN = Pattern.compile(&quot;^[a-zA-Z\\s&#39;-]+$&quot;);</b>
+&nbsp;
+&nbsp;	public static void addFlight(Flight newFlight) {
+<b class="fc">&nbsp;		if (newFlight == null) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Flight cannot be null&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		for(Flight itemFlight : flights) {</b>
+<b class="fc">&nbsp;			if (itemFlight.getFlightID() == newFlight.getFlightID() || itemFlight.getCode().equals(newFlight.getCode())) {</b>
+<b class="fc">&nbsp;				throw new IllegalArgumentException(&quot;There can&#39;t be duplicate flights&quot;);</b>
+&nbsp;			}
+<b class="fc">&nbsp;		}</b>
+<b class="fc">&nbsp;		flights.add(newFlight);</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	public static void addFlights(List&lt;Flight&gt; newFlights) {
+<b class="fc">&nbsp;		if (newFlights.isEmpty() || newFlights.contains(null)) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;List is empty&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		Set&lt;Integer&gt; existingIds = new HashSet&lt;&gt;();</b>
+<b class="fc">&nbsp;		Set&lt;String&gt; existingCodes = new HashSet&lt;&gt;();</b>
+<b class="fc">&nbsp;		for (Flight existingFlight : flights) {</b>
+<b class="nc">&nbsp;			existingIds.add(existingFlight.getFlightID());</b>
+<b class="nc">&nbsp;			existingCodes.add(existingFlight.getCode());</b>
+<b class="nc">&nbsp;		}</b>
+&nbsp;
+<b class="fc">&nbsp;		for (Flight newFlight: newFlights) {</b>
+<b class="fc">&nbsp;			if (existingIds.contains(newFlight.getFlightID()) || existingCodes.contains(newFlight.getCode())) {</b>
+<b class="nc">&nbsp;				throw new IllegalArgumentException(&quot;There can&#39;t be duplicate flights&quot;);</b>
+&nbsp;			}
+<b class="fc">&nbsp;			existingIds.add(newFlight.getFlightID());</b>
+<b class="fc">&nbsp;			existingCodes.add(newFlight.getCode());</b>
+<b class="fc">&nbsp;		}</b>
+<b class="fc">&nbsp;		flights.addAll(newFlights);</b>
+&nbsp;	}
+&nbsp;	
+&nbsp;	public static Flight getFlightInfo(String city1, String city2) {
+<b class="fc">&nbsp;    	if(city1 == null || city2 == null || !VALID_ENGLISH_PATTERN.matcher(city1).matches() || !VALID_ENGLISH_PATTERN.matcher(city2).matches()) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;cities cannot be null&quot;);</b>
+&nbsp;		}
+&nbsp;
+<b class="fc">&nbsp;		for (Flight flight : flights) {</b>
+&nbsp;
+<b class="fc">&nbsp;			if(flight.getDepartFrom().equals(city1) &amp;&amp; flight.getDepartTo().equals(city2)) {</b>
+<b class="fc">&nbsp;				return flight;</b>
+&nbsp;			}
+<b class="fc">&nbsp;		}</b>
+&nbsp;
+<b class="fc">&nbsp;		throw new NoSuchElementException(&quot;Flight doesn&#39;t exist&quot;);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    
+&nbsp;    public static Flight getFlightInfo(String city) {
+<b class="fc">&nbsp;    	if(city == null || !VALID_ENGLISH_PATTERN.matcher(city).matches()) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Please enter valid city&quot;);</b>
+&nbsp;		}
+&nbsp;
+<b class="fc">&nbsp;		for (Flight flight : flights) {</b>
+<b class="fc">&nbsp;			if(flight.getDepartTo().equals(city)) {</b>
+<b class="fc">&nbsp;				return flight;</b>
+&nbsp;			}
+<b class="fc">&nbsp;		}</b>
+<b class="fc">&nbsp;		throw new NoSuchElementException(&quot;Flight doesn&#39;t exist&quot;);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    public static Flight getFlightInfo(int flightId) {
+<b class="fc">&nbsp;		if (flightId &lt; 0)</b>
+&nbsp;		{
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Please enter valid flight ID&quot;);</b>
+&nbsp;		}
+&nbsp;
+<b class="fc">&nbsp;		for(Flight flight : flights) {</b>
+<b class="fc">&nbsp;			if(flight.getFlightID() == flightId) {</b>
+<b class="fc">&nbsp;				return flight;</b>
+&nbsp;			}
+<b class="fc">&nbsp;		}</b>
+&nbsp;
+<b class="fc">&nbsp;		throw new NoSuchElementException(&quot;Flight does not exist&quot;);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-20 18:16</div>
+</div>
+</body>
+</html>

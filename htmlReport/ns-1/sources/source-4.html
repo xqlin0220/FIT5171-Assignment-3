@@ -1,0 +1,384 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Passenger</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: Passenger (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Passenger</td>
+<td class="coverageStat">
+  <span class="percent">
+    94.1%
+  </span>
+  <span class="absValue">
+    (16/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    96.9%
+  </span>
+  <span class="absValue">
+    (63/65)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Passenger$1</td>
+  </tr>
+  <tr>
+    <td class="name">Passenger$Builder</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (11/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    79.4%
+  </span>
+  <span class="absValue">
+    (27/34)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    96.4%
+  </span>
+  <span class="absValue">
+    (27/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90.9%
+  </span>
+  <span class="absValue">
+    (90/99)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode"><b class="fc">&nbsp;public class Passenger extends Person</b>
+&nbsp;{
+&nbsp;    private String email;
+&nbsp;    private String phoneNumber;
+&nbsp;    private String cardNumber;
+&nbsp;    private int securityCode;
+&nbsp;    private String passport;
+&nbsp;    // Define a constant instead of duplicating this literal &quot;Input cannot be empty&quot;
+&nbsp;    private static final String EMPTY_INPUT_ERROR = &quot;Input cannot be empty&quot;;
+&nbsp;
+&nbsp;    // 私有构造函数，只能通过Builder来创建对象
+&nbsp;    private Passenger(Builder builder) {
+<b class="fc">&nbsp;        super(builder.firstName, builder.secondName, builder.age, builder.gender);</b>
+<b class="fc">&nbsp;        this.email = builder.email;</b>
+<b class="fc">&nbsp;        this.phoneNumber = builder.phoneNumber;</b>
+<b class="fc">&nbsp;        this.cardNumber = builder.cardNumber;</b>
+<b class="fc">&nbsp;        this.securityCode = builder.securityCode;</b>
+<b class="fc">&nbsp;        this.passport = builder.passport;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // Builder内部类
+<b class="fc">&nbsp;    public static class Builder {</b>
+&nbsp;        private String firstName;
+&nbsp;        private String secondName;
+&nbsp;        private int age;
+&nbsp;        private String gender;
+&nbsp;        private String email;
+&nbsp;        private String phoneNumber;
+&nbsp;        private String passport;
+&nbsp;        private String cardNumber;
+&nbsp;        private int securityCode;
+&nbsp;
+&nbsp;        public Builder firstName(String val) {
+<b class="fc">&nbsp;            firstName = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder secondName(String val) {
+<b class="fc">&nbsp;            secondName = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder age(int val) {
+<b class="fc">&nbsp;            age = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder gender(String val) {
+<b class="fc">&nbsp;            gender = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder email(String val) {
+<b class="fc">&nbsp;            if (val == null || val.isEmpty()) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Email cannot be null or empty&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            if (!val.contains(&quot;@&quot;) || val.startsWith(&quot;@&quot;) || val.endsWith(&quot;@&quot;)) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Email must follow the pattern username@domain.com&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            email = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder phoneNumber(String val) {
+<b class="fc">&nbsp;            if (val == null || val.isEmpty()) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Phone number cannot be null or empty&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            phoneNumber = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder passport(String val) {
+<b class="fc">&nbsp;            if (val == null || val.isEmpty()) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Passport cannot be null or empty&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            if (val.length() &gt; 9) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Passport number should not be more than 9 characters long&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            passport = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder cardNumber(String val) {
+<b class="fc">&nbsp;            if (val == null || val.isEmpty()) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(EMPTY_INPUT_ERROR);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            cardNumber = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder securityCode(int val) {
+<b class="fc">&nbsp;            if (val &lt;= 0) {</b>
+<b class="nc">&nbsp;                throw new IllegalArgumentException(&quot;Security code must be positive&quot;);</b>
+&nbsp;            }
+<b class="fc">&nbsp;            securityCode = val;</b>
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Passenger build() {
+<b class="fc">&nbsp;            return new Passenger(this);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getEmail() {
+<b class="fc">&nbsp;        return email;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setEmail(String email) {
+<b class="fc">&nbsp;        if (email == null || email.isEmpty()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Email cannot be null or empty&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (!email.contains(&quot;@&quot;) || email.startsWith(&quot;@&quot;) || email.endsWith(&quot;@&quot;)) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Email must follow the pattern username@domain.com&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void setSecondName(String secondName) {
+<b class="fc">&nbsp;        if (secondName == null) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Second name can not be null&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (secondName.isEmpty()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(EMPTY_INPUT_ERROR);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (!Character.isLetter(secondName.charAt(0))) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Second name should not start with a number or symbol&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (!secondName.matches(&quot;[a-zA-Z]+&quot;)) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Second name can contain only lower-case and upper-case letters&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        super.setSecondName(secondName);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void setFirstName(String firstName) {
+<b class="fc">&nbsp;        if (firstName == null) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;First name can not be null&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (firstName.isEmpty()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(EMPTY_INPUT_ERROR);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (!Character.isLetter(firstName.charAt(0))) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;First name should not start with a number or symbol&quot;);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        if (!firstName.matches(&quot;[a-zA-Z]+&quot;)) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;First name can contain only lower-case and upper-case letters&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        super.setFirstName(firstName);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPassport() {
+<b class="fc">&nbsp;        return passport;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void setGender(String gender) {
+<b class="fc">&nbsp;        if (gender == null) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Gender can not be null&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (gender.isEmpty()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(EMPTY_INPUT_ERROR);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        super.setGender(gender);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getPhoneNumber() {
+<b class="fc">&nbsp;        return phoneNumber;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getSecurityCode() {
+<b class="fc">&nbsp;        return securityCode;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getCardNumber() {
+<b class="fc">&nbsp;        return cardNumber;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setCardNumber(String cardNumber) {
+<b class="fc">&nbsp;        if (cardNumber == null) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Card number cannot be null&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (cardNumber.isEmpty()) {</b>
+<b class="nc">&nbsp;            throw new IllegalArgumentException(EMPTY_INPUT_ERROR);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.cardNumber = cardNumber;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setSecurityCode(int securityCode) {
+<b class="fc">&nbsp;        if (securityCode == -1) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Security code cannot be null&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.securityCode = securityCode;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void setAge(int age) {
+<b class="fc">&nbsp;        if (age == -1) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Age can not be null&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        super.setAge(age);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPassport(String passport) {
+<b class="fc">&nbsp;        if (passport == null || passport.isEmpty()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Passport cannot be null or empty&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (passport.length() &gt; 9) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Passport number should not be more than 9 characters long&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        this.passport = passport;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPhoneNumber(String phoneNumber) {
+<b class="fc">&nbsp;        if (phoneNumber == null || phoneNumber.isEmpty()) {</b>
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Phone number cannot be null or empty&quot;);</b>
+&nbsp;        }
+&nbsp;        // Validation for international phone numbers
+<b class="fc">&nbsp;        if (phoneNumber.startsWith(&quot;+&quot;)) {</b>
+<b class="fc">&nbsp;            if (!phoneNumber.matches(&quot;^\\+\\d{10,12}$&quot;)) {</b>
+<b class="fc">&nbsp;                throw new IllegalArgumentException(&quot;International phone number should start with &#39;+&#39; followed by 10 to 12 digits&quot;);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;        // Validation for national phone numbers
+<b class="fc">&nbsp;        else if (phoneNumber.startsWith(&quot;04&quot;) || phoneNumber.startsWith(&quot;05&quot;)) {</b>
+<b class="fc">&nbsp;            if (!phoneNumber.matches(&quot;^\\d{10}$&quot;)) {</b>
+<b class="fc">&nbsp;                throw new IllegalArgumentException(&quot;National phone number should start with 04 or 05 and be 10 digits long&quot;);</b>
+&nbsp;            }
+&nbsp;        } else {
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Phone number must start with &#39;+&#39;, &#39;04&#39;, or &#39;05&#39;&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public String toString()
+&nbsp;    {
+<b class="nc">&nbsp;        return &quot;Passenger{&quot; + &quot; Fullname= &quot;+ super.getFirstName()+&quot; &quot;+super.getSecondName()+</b>
+&nbsp;                &quot; ,email=&#39;&quot; + email + &#39;\&#39;&#39; +
+&nbsp;                &quot;, phoneNumber=&#39;&quot; + phoneNumber + &#39;\&#39;&#39; +
+&nbsp;                &quot;, passport=&#39;&quot; + passport +
+&nbsp;                &#39;}&#39;;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-20 18:16</div>
+</div>
+</body>
+</html>

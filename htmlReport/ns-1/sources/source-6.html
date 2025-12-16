@@ -1,0 +1,210 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Ticket</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: Ticket (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Ticket</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (17/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (36/36)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;public class Ticket
+&nbsp;{
+&nbsp;    private int ticketId;
+&nbsp;    private int price;
+&nbsp;    Flight flight;
+&nbsp;    private boolean classVip; //indicates if this is business class ticket or not
+&nbsp;    private boolean status; //indicates status of ticket: if it is bought by someone or not
+&nbsp;    Passenger passenger;
+&nbsp;
+&nbsp;    public Ticket(int ticketId,int price, Flight flight, boolean classVip, Passenger passenger)
+<b class="fc">&nbsp;    {</b>
+<b class="fc">&nbsp;        setTicketId(ticketId);</b>
+<b class="fc">&nbsp;        this.price = price;</b>
+<b class="fc">&nbsp;        setFlight(flight);</b>
+<b class="fc">&nbsp;        setClassVip(classVip);</b>
+<b class="fc">&nbsp;        setPassenger(passenger);</b>
+&nbsp;        // Status set to false by default
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public Ticket() {</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getTicketId() {
+<b class="fc">&nbsp;        return ticketId;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setTicketId(int ticketId) {
+<b class="fc">&nbsp;        this.ticketId = ticketId;</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public int getPrice() { return price; }</b>
+&nbsp;
+&nbsp;    public void setPrice(int price)
+&nbsp;    {
+<b class="fc">&nbsp;        this.price = price;</b>
+<b class="fc">&nbsp;        saleByAge(passenger.getAge()); //changes price of the ticket according to the age category of passenger</b>
+<b class="fc">&nbsp;        serviceTax();//changes price by adding service tax to the ticket</b>
+<b class="fc">&nbsp;        if(price &lt; 0)</b>
+&nbsp;        {
+<b class="fc">&nbsp;            throw new IllegalArgumentException(&quot;Ticket price cannot be negative&quot;);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void saleByAge(int age)
+&nbsp;    {
+<b class="fc">&nbsp;        int currentPrice = getPrice();</b>
+<b class="fc">&nbsp;        if (age &lt; 15)</b>
+&nbsp;        {
+<b class="fc">&nbsp;            currentPrice -= (int) (currentPrice * 0.5);  //50% sale for children under 15</b>
+<b class="fc">&nbsp;            this.price = currentPrice;</b>
+&nbsp;
+<b class="fc">&nbsp;        } else if(age &gt;= 60){</b>
+<b class="fc">&nbsp;            this.price = 0; //100% sale for elder people</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public Flight getFlight() {
+<b class="fc">&nbsp;        return flight;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setFlight(Flight flight) {
+<b class="fc">&nbsp;        this.flight = flight;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean getClassVip() {
+<b class="fc">&nbsp;        return classVip;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setClassVip(boolean classVip) {
+<b class="fc">&nbsp;        this.classVip = classVip;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean ticketStatus()
+&nbsp;    {
+<b class="fc">&nbsp;        return status;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setTicketStatus(boolean status)
+&nbsp;    {
+<b class="fc">&nbsp;        this.status = status;</b>
+<b class="fc">&nbsp;        if(status) //If the ticket is sold, update the price.</b>
+&nbsp;        {
+<b class="fc">&nbsp;            setPrice(price);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void serviceTax(){
+<b class="fc">&nbsp;        this.price *= 1.12;</b>
+&nbsp;    } //12% service tax
+&nbsp;
+&nbsp;    public Passenger getPassenger() {
+<b class="fc">&nbsp;        return passenger;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setPassenger(Passenger passenger) {
+<b class="fc">&nbsp;        this.passenger = passenger;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String toString()
+&nbsp;    {
+<b class="fc">&nbsp;        return  &quot;Ticket{&quot; +&#39;\n&#39;+</b>
+<b class="fc">&nbsp;                &quot;Price=&quot; + getPrice() + &quot;KZT, &quot; + &#39;\n&#39; +</b>
+<b class="fc">&nbsp;                getFlight() +&#39;\n&#39;+ &quot;Vip status=&quot; + getClassVip() + &#39;\n&#39; +</b>
+<b class="fc">&nbsp;                getPassenger()+&#39;\n&#39;+ &quot;Ticket was purchased=&quot; + ticketStatus() + &quot;\n}&quot;;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-05-20 18:16</div>
+</div>
+</body>
+</html>
